@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_medias",
+  "info": {
+    "displayName": "Media",
+    "icon": "file-image"
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "alt": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_blocks_stats_rows",
+  "info": {
+    "displayName": "Stats Row",
+    "icon": "chartBubble"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat"
+    }
+  }
+}

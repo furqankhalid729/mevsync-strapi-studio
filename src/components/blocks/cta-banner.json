@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_blocks_cta_banners",
+  "info": {
+    "displayName": "Cta Banner",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

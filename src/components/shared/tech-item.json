@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_shared_tech_items",
+  "info": {
+    "displayName": "Tech Item",
+    "icon": "code"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Frontend",
+        "Backend",
+        "Database",
+        "DevOps",
+        "Mobile",
+        "Other"
+      ]
+    }
+  }
+}

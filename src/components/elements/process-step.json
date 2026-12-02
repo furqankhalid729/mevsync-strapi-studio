@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_elements_process_steps",
+  "info": {
+    "displayName": "Process Step",
+    "icon": "oneToMany"
+  },
+  "options": {},
+  "attributes": {
+    "step": {
+      "type": "integer",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

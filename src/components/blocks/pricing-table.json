@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_pricing_tables",
+  "info": {
+    "displayName": "Pricing Table",
+    "icon": "priceTag"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "plans": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.pricing-plan"
+    }
+  }
+}
