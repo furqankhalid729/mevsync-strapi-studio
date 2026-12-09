@@ -110,23 +110,23 @@
     },
     "challenge": {
       "type": "customField",
-      "customField": "plugin::ckeditor.CKEditor",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
-        "preset": "rich"
+        "preset": "defaultHtml"
       }
     },
     "solution": {
       "type": "customField",
-      "customField": "plugin::ckeditor.CKEditor",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
-        "preset": "rich"
+        "preset": "defaultHtml"
       }
     },
     "results": {
       "type": "customField",
-      "customField": "plugin::ckeditor.CKEditor",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
-        "preset": "rich"
+        "preset": "defaultHtml"
       }
     },
     "keyMetrics": {

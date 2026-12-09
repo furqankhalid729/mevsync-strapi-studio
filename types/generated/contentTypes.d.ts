@@ -748,9 +748,9 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     >;
     challenge: Schema.Attribute.RichText &
       Schema.Attribute.CustomField<
-        'plugin::ckeditor.CKEditor',
+        'plugin::ckeditor5.CKEditor',
         {
-          preset: 'rich';
+          preset: 'defaultHtml';
         }
       >;
     clientIndustry: Schema.Attribute.Enumeration<
@@ -797,9 +797,9 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     >;
     results: Schema.Attribute.RichText &
       Schema.Attribute.CustomField<
-        'plugin::ckeditor.CKEditor',
+        'plugin::ckeditor5.CKEditor',
         {
-          preset: 'rich';
+          preset: 'defaultHtml';
         }
       >;
     seo: Schema.Attribute.Component<'shared.seo', false> &
@@ -808,9 +808,9 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     solution: Schema.Attribute.RichText &
       Schema.Attribute.CustomField<
-        'plugin::ckeditor.CKEditor',
+        'plugin::ckeditor5.CKEditor',
         {
-          preset: 'rich';
+          preset: 'defaultHtml';
         }
       >;
     subtitle: Schema.Attribute.String;
