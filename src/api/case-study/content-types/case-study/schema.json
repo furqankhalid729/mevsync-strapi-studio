@@ -34,6 +34,13 @@
         "images"
       ]
     },
+    "detailCover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
     "gallery": {
       "type": "media",
       "multiple": true,
@@ -102,13 +109,25 @@
       "type": "string"
     },
     "challenge": {
-      "type": "blocks"
+      "type": "customField",
+      "customField": "plugin::ckeditor.CKEditor",
+      "options": {
+        "preset": "rich"
+      }
     },
     "solution": {
-      "type": "blocks"
+      "type": "customField",
+      "customField": "plugin::ckeditor.CKEditor",
+      "options": {
+        "preset": "rich"
+      }
     },
     "results": {
-      "type": "blocks"
+      "type": "customField",
+      "customField": "plugin::ckeditor.CKEditor",
+      "options": {
+        "preset": "rich"
+      }
     },
     "keyMetrics": {
       "type": "component",

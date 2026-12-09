@@ -746,7 +746,13 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::category.category'
     >;
-    challenge: Schema.Attribute.Blocks;
+    challenge: Schema.Attribute.RichText &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor.CKEditor',
+        {
+          preset: 'rich';
+        }
+      >;
     clientIndustry: Schema.Attribute.Enumeration<
       ['E-commerce', 'SaaS', 'Healthcare', 'Education', 'Fintech', 'Other']
     >;
@@ -759,6 +765,7 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    detailCover: Schema.Attribute.Media<'images'>;
     excerpt: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 200;
@@ -788,12 +795,24 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::case-study.case-study'
     >;
-    results: Schema.Attribute.Blocks;
+    results: Schema.Attribute.RichText &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor.CKEditor',
+        {
+          preset: 'rich';
+        }
+      >;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.Required;
     services: Schema.Attribute.Relation<'manyToMany', 'api::service.service'>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    solution: Schema.Attribute.Blocks;
+    solution: Schema.Attribute.RichText &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor.CKEditor',
+        {
+          preset: 'rich';
+        }
+      >;
     subtitle: Schema.Attribute.String;
     tags: Schema.Attribute.Relation<'manyToMany', 'api::tag.tag'>;
     techStack: Schema.Attribute.Component<'shared.tech-item', true>;
