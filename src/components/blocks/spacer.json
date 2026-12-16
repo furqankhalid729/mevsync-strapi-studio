@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_blocks_spacers",
+  "info": {
+    "displayName": "Spacer",
+    "icon": "expand",
+    "description": "Empty vertical space. Sizes shrink on mobile."
+  },
+  "options": {},
+  "attributes": {
+    "size": {
+      "type": "enumeration",
+      "enum": [
+        "xs-16px",
+        "sm-32px",
+        "md-64px",
+        "lg-96px",
+        "xl-128px",
+        "xxl-192px"
+      ],
+      "default": "md-64px",
+      "required": true
+    },
+    "hideOnMobile": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

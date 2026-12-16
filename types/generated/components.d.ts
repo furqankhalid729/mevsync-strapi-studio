@@ -204,6 +204,23 @@ export interface BlocksSectionHeading extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksSpacer extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_spacers';
+  info: {
+    description: 'Empty vertical space. Sizes shrink on mobile.';
+    displayName: 'Spacer';
+    icon: 'expand';
+  };
+  attributes: {
+    hideOnMobile: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    size: Schema.Attribute.Enumeration<
+      ['xs-16px', 'sm-32px', 'md-64px', 'lg-96px', 'xl-128px', 'xxl-192px']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'md-64px'>;
+  };
+}
+
 export interface BlocksStatsRow extends Struct.ComponentSchema {
   collectionName: 'components_blocks_stats_rows';
   info: {
@@ -611,6 +628,7 @@ declare module '@strapi/strapi' {
       'blocks.quote': BlocksQuote;
       'blocks.rich-text-section': BlocksRichTextSection;
       'blocks.section-heading': BlocksSectionHeading;
+      'blocks.spacer': BlocksSpacer;
       'blocks.stats-row': BlocksStatsRow;
       'blocks.testimonial-section': BlocksTestimonialSection;
       'blocks.text': BlocksText;

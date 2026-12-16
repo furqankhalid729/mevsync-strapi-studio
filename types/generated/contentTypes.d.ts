@@ -739,6 +739,7 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
         'blocks.video-embed',
         'blocks.cta-banner',
         'blocks.divider',
+        'blocks.spacer',
       ]
     >;
     categories: Schema.Attribute.Relation<

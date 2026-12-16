@@ -151,7 +151,8 @@
         "blocks.stats-row",
         "blocks.video-embed",
         "blocks.cta-banner",
-        "blocks.divider"
+        "blocks.divider",
+        "blocks.spacer"
       ]
     },
     "featured": {
