@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_blocks_dividers",
+  "info": {
+    "displayName": "Divider",
+    "icon": "minus"
+  },
+  "options": {},
+  "attributes": {
+    "style": {
+      "type": "enumeration",
+      "enum": [
+        "line",
+        "space"
+      ],
+      "default": "line"
+    }
+  }
+}

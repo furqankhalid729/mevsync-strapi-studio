@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_section_headings",
+  "info": {
+    "displayName": "Section Heading",
+    "icon": "heading",
+    "description": "Eyebrow label, heading and short intro, e.g. \"/ Details\"."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text"
+    }
+  }
+}

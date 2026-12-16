@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_blocks_details_lists",
+  "info": {
+    "displayName": "Details List",
+    "icon": "layer",
+    "description": "Label/value rows such as Program, Industry, Market, Link."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.detail-row",
+      "min": 1
+    }
+  }
+}

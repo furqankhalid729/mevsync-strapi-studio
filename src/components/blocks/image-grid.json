@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_blocks_image_grids",
+  "info": {
+    "displayName": "Image Grid",
+    "icon": "images",
+    "description": "large-left / large-right: 1 big image beside 2 stacked (use 3 images)."
+  },
+  "options": {},
+  "attributes": {
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "full-width",
+        "two-columns",
+        "three-columns",
+        "large-left",
+        "large-right"
+      ],
+      "default": "two-columns",
+      "required": true
+    },
+    "images": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.media",
+      "min": 1
+    }
+  }
+}

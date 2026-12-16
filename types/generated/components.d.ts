@@ -1,5 +1,27 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface BlocksBulletList extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_bullet_lists';
+  info: {
+    displayName: 'Bullet List';
+    icon: 'bulletList';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    items: Schema.Attribute.Component<'elements.bullet-item', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    style: Schema.Attribute.Enumeration<['bullets', 'numbers', 'checks']> &
+      Schema.Attribute.DefaultTo<'bullets'>;
+  };
+}
+
 export interface BlocksCtaBanner extends Struct.ComponentSchema {
   collectionName: 'components_blocks_cta_banners';
   info: {
@@ -10,6 +32,39 @@ export interface BlocksCtaBanner extends Struct.ComponentSchema {
     cta: Schema.Attribute.Component<'shared.cta', false>;
     heading: Schema.Attribute.String & Schema.Attribute.Required;
     subheading: Schema.Attribute.Text;
+  };
+}
+
+export interface BlocksDetailsList extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_details_lists';
+  info: {
+    description: 'Label/value rows such as Program, Industry, Market, Link.';
+    displayName: 'Details List';
+    icon: 'layer';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    rows: Schema.Attribute.Component<'elements.detail-row', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+  };
+}
+
+export interface BlocksDivider extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_dividers';
+  info: {
+    displayName: 'Divider';
+    icon: 'minus';
+  };
+  attributes: {
+    style: Schema.Attribute.Enumeration<['line', 'space']> &
+      Schema.Attribute.DefaultTo<'line'>;
   };
 }
 
@@ -64,6 +119,35 @@ export interface BlocksImageGallery extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksImageGrid extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_image_grids';
+  info: {
+    description: 'large-left / large-right: 1 big image beside 2 stacked (use 3 images).';
+    displayName: 'Image Grid';
+    icon: 'images';
+  };
+  attributes: {
+    images: Schema.Attribute.Component<'shared.media', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    layout: Schema.Attribute.Enumeration<
+      [
+        'full-width',
+        'two-columns',
+        'three-columns',
+        'large-left',
+        'large-right',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'two-columns'>;
+  };
+}
+
 export interface BlocksLogoCloud extends Struct.ComponentSchema {
   collectionName: 'components_blocks_logo_clouds';
   info: {
@@ -89,6 +173,21 @@ export interface BlocksPricingTable extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksQuote extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_quotes';
+  info: {
+    displayName: 'Quote';
+    icon: 'quote';
+  };
+  attributes: {
+    authorCompany: Schema.Attribute.String;
+    authorImage: Schema.Attribute.Media<'images'>;
+    authorName: Schema.Attribute.String;
+    authorRole: Schema.Attribute.String;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
 export interface BlocksRichTextSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_rich_text_sections';
   info: {
@@ -98,6 +197,20 @@ export interface BlocksRichTextSection extends Struct.ComponentSchema {
   attributes: {
     content: Schema.Attribute.Component<'shared.rich-text', false>;
     heading: Schema.Attribute.String;
+  };
+}
+
+export interface BlocksSectionHeading extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_section_headings';
+  info: {
+    description: 'Eyebrow label, heading and short intro, e.g. "/ Details".';
+    displayName: 'Section Heading';
+    icon: 'heading';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text;
   };
 }
 
@@ -125,6 +238,25 @@ export interface BlocksTestimonialSection extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksText extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_texts';
+  info: {
+    description: 'Rich text: paragraphs, lists, links, inline images.';
+    displayName: 'Text';
+    icon: 'align-justify';
+  };
+  attributes: {
+    body: Schema.Attribute.RichText &
+      Schema.Attribute.Required &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor5.CKEditor',
+        {
+          preset: 'defaultHtml';
+        }
+      >;
+  };
+}
+
 export interface BlocksVideoEmbed extends Struct.ComponentSchema {
   collectionName: 'components_blocks_video_embeds';
   info: {
@@ -135,6 +267,32 @@ export interface BlocksVideoEmbed extends Struct.ComponentSchema {
     caption: Schema.Attribute.String;
     poster: Schema.Attribute.Media<'images'>;
     url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsBulletItem extends Struct.ComponentSchema {
+  collectionName: 'components_elements_bullet_items';
+  info: {
+    displayName: 'Bullet Item';
+    icon: 'bulletList';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsDetailRow extends Struct.ComponentSchema {
+  collectionName: 'components_elements_detail_rows';
+  info: {
+    displayName: 'Detail Row';
+    icon: 'layer';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    url: Schema.Attribute.String;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -358,6 +516,7 @@ export interface SharedStat extends Struct.ComponentSchema {
     icon: 'chartBubble';
   };
   attributes: {
+    description: Schema.Attribute.Text;
     label: Schema.Attribute.String & Schema.Attribute.Required;
     suffix: Schema.Attribute.String;
     value: Schema.Attribute.String & Schema.Attribute.Required;
@@ -405,17 +564,26 @@ export interface SharedTestimonial extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'blocks.bullet-list': BlocksBulletList;
       'blocks.cta-banner': BlocksCtaBanner;
+      'blocks.details-list': BlocksDetailsList;
+      'blocks.divider': BlocksDivider;
       'blocks.faq-section': BlocksFaqSection;
       'blocks.feature-grid': BlocksFeatureGrid;
       'blocks.hero': BlocksHero;
       'blocks.image-gallery': BlocksImageGallery;
+      'blocks.image-grid': BlocksImageGrid;
       'blocks.logo-cloud': BlocksLogoCloud;
       'blocks.pricing-table': BlocksPricingTable;
+      'blocks.quote': BlocksQuote;
       'blocks.rich-text-section': BlocksRichTextSection;
+      'blocks.section-heading': BlocksSectionHeading;
       'blocks.stats-row': BlocksStatsRow;
       'blocks.testimonial-section': BlocksTestimonialSection;
+      'blocks.text': BlocksText;
       'blocks.video-embed': BlocksVideoEmbed;
+      'elements.bullet-item': ElementsBulletItem;
+      'elements.detail-row': ElementsDetailRow;
       'elements.feature': ElementsFeature;
       'elements.footer-column': ElementsFooterColumn;
       'elements.list-item': ElementsListItem;

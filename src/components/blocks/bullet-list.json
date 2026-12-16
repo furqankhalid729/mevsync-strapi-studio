@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_blocks_bullet_lists",
+  "info": {
+    "displayName": "Bullet List",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "style": {
+      "type": "enumeration",
+      "enum": [
+        "bullets",
+        "numbers",
+        "checks"
+      ],
+      "default": "bullets"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.bullet-item",
+      "min": 1
+    }
+  }
+}

@@ -16,6 +16,9 @@
     },
     "suffix": {
       "type": "string"
+    },
+    "description": {
+      "type": "text"
     }
   }
 }

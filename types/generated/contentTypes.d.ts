@@ -729,17 +729,16 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     author: Schema.Attribute.Relation<'manyToOne', 'api::author.author'>;
     body: Schema.Attribute.DynamicZone<
       [
-        'blocks.hero',
-        'blocks.feature-grid',
-        'blocks.cta-banner',
-        'blocks.testimonial-section',
-        'blocks.faq-section',
+        'blocks.section-heading',
+        'blocks.text',
+        'blocks.bullet-list',
+        'blocks.details-list',
+        'blocks.image-grid',
+        'blocks.quote',
         'blocks.stats-row',
-        'blocks.rich-text-section',
-        'blocks.logo-cloud',
-        'blocks.pricing-table',
-        'blocks.image-gallery',
         'blocks.video-embed',
+        'blocks.cta-banner',
+        'blocks.divider',
       ]
     >;
     categories: Schema.Attribute.Relation<

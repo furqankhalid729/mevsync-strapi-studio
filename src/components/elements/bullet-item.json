@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_elements_bullet_items",
+  "info": {
+    "displayName": "Bullet Item",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

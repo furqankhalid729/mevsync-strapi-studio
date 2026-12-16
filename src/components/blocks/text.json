@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_blocks_texts",
+  "info": {
+    "displayName": "Text",
+    "icon": "align-justify",
+    "description": "Rich text: paragraphs, lists, links, inline images."
+  },
+  "options": {},
+  "attributes": {
+    "body": {
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "required": true
+    }
+  }
+}
