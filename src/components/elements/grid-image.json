@@ -2,7 +2,8 @@
   "collectionName": "components_elements_grid_images",
   "info": {
     "displayName": "Grid Image",
-    "icon": "picture"
+    "icon": "picture",
+    "description": "fill = stretch to the height of the tallest column (crops to fit)."
   },
   "options": {},
   "attributes": {
@@ -22,7 +23,8 @@
         "square",
         "portrait",
         "landscape",
-        "wide"
+        "wide",
+        "fill"
       ],
       "default": "original",
       "required": true

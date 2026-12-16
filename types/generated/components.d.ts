@@ -314,13 +314,14 @@ export interface ElementsFooterColumn extends Struct.ComponentSchema {
 export interface ElementsGridImage extends Struct.ComponentSchema {
   collectionName: 'components_elements_grid_images';
   info: {
+    description: 'fill = stretch to the height of the tallest column (crops to fit).';
     displayName: 'Grid Image';
     icon: 'picture';
   };
   attributes: {
     alt: Schema.Attribute.String;
     aspectRatio: Schema.Attribute.Enumeration<
-      ['original', 'square', 'portrait', 'landscape', 'wide']
+      ['original', 'square', 'portrait', 'landscape', 'wide', 'fill']
     > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'original'>;
