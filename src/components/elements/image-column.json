@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_elements_image_columns",
+  "info": {
+    "displayName": "Image Column",
+    "icon": "layout",
+    "description": "One column of the grid. Images stack top to bottom."
+  },
+  "options": {},
+  "attributes": {
+    "width": {
+      "type": "enumeration",
+      "enum": [
+        "equal",
+        "one-third",
+        "half",
+        "two-thirds"
+      ],
+      "default": "equal",
+      "required": true
+    },
+    "images": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.grid-image",
+      "min": 1
+    }
+  }
+}

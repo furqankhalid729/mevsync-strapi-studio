@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { moveCaseStudyNarrative } from './bootstrap/move-case-study-narrative';
 
 /**
  * Content types the Next.js frontend reads anonymously.
@@ -46,5 +47,6 @@ export default {
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await grantPublicReadAccess(strapi);
+    await moveCaseStudyNarrative(strapi);
   },
 };

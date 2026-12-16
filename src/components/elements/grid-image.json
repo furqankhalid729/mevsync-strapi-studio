@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_elements_grid_images",
+  "info": {
+    "displayName": "Grid Image",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "aspectRatio": {
+      "type": "enumeration",
+      "enum": [
+        "original",
+        "square",
+        "portrait",
+        "landscape",
+        "wide"
+      ],
+      "default": "original",
+      "required": true
+    },
+    "alt": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

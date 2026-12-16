@@ -3,27 +3,16 @@
   "info": {
     "displayName": "Image Grid",
     "icon": "images",
-    "description": "large-left / large-right: 1 big image beside 2 stacked (use 3 images)."
+    "description": "Columns side by side; each column stacks its own images (e.g. 2 squares | 1 portrait)."
   },
   "options": {},
   "attributes": {
-    "layout": {
-      "type": "enumeration",
-      "enum": [
-        "full-width",
-        "two-columns",
-        "three-columns",
-        "large-left",
-        "large-right"
-      ],
-      "default": "two-columns",
-      "required": true
-    },
-    "images": {
+    "columns": {
       "type": "component",
       "repeatable": true,
-      "component": "shared.media",
-      "min": 1
+      "component": "elements.image-column",
+      "min": 1,
+      "max": 4
     }
   }
 }

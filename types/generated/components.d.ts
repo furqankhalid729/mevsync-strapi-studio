@@ -122,29 +122,19 @@ export interface BlocksImageGallery extends Struct.ComponentSchema {
 export interface BlocksImageGrid extends Struct.ComponentSchema {
   collectionName: 'components_blocks_image_grids';
   info: {
-    description: 'large-left / large-right: 1 big image beside 2 stacked (use 3 images).';
+    description: 'Columns side by side; each column stacks its own images (e.g. 2 squares | 1 portrait).';
     displayName: 'Image Grid';
     icon: 'images';
   };
   attributes: {
-    images: Schema.Attribute.Component<'shared.media', true> &
+    columns: Schema.Attribute.Component<'elements.image-column', true> &
       Schema.Attribute.SetMinMax<
         {
+          max: 4;
           min: 1;
         },
         number
       >;
-    layout: Schema.Attribute.Enumeration<
-      [
-        'full-width',
-        'two-columns',
-        'three-columns',
-        'large-left',
-        'large-right',
-      ]
-    > &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'two-columns'>;
   };
 }
 
@@ -318,6 +308,48 @@ export interface ElementsFooterColumn extends Struct.ComponentSchema {
   attributes: {
     heading: Schema.Attribute.String & Schema.Attribute.Required;
     links: Schema.Attribute.Component<'elements.nav-link', true>;
+  };
+}
+
+export interface ElementsGridImage extends Struct.ComponentSchema {
+  collectionName: 'components_elements_grid_images';
+  info: {
+    displayName: 'Grid Image';
+    icon: 'picture';
+  };
+  attributes: {
+    alt: Schema.Attribute.String;
+    aspectRatio: Schema.Attribute.Enumeration<
+      ['original', 'square', 'portrait', 'landscape', 'wide']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'original'>;
+    caption: Schema.Attribute.String;
+    file: Schema.Attribute.Media<'images' | 'videos'> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsImageColumn extends Struct.ComponentSchema {
+  collectionName: 'components_elements_image_columns';
+  info: {
+    description: 'One column of the grid. Images stack top to bottom.';
+    displayName: 'Image Column';
+    icon: 'layout';
+  };
+  attributes: {
+    images: Schema.Attribute.Component<'elements.grid-image', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    width: Schema.Attribute.Enumeration<
+      ['equal', 'one-third', 'half', 'two-thirds']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'equal'>;
   };
 }
 
@@ -586,6 +618,8 @@ declare module '@strapi/strapi' {
       'elements.detail-row': ElementsDetailRow;
       'elements.feature': ElementsFeature;
       'elements.footer-column': ElementsFooterColumn;
+      'elements.grid-image': ElementsGridImage;
+      'elements.image-column': ElementsImageColumn;
       'elements.list-item': ElementsListItem;
       'elements.nav-link': ElementsNavLink;
       'elements.pricing-plan': ElementsPricingPlan;
