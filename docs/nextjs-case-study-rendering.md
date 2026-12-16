@@ -114,6 +114,7 @@ const bodyPopulate = {
     'blocks.text': true,
     'blocks.divider': true,
     'blocks.spacer': true,
+    'blocks.image': { populate: { file: true } },
     'blocks.bullet-list': { populate: { items: true } },
     'blocks.details-list': { populate: { rows: true } },
     'blocks.image-grid': { populate: { columns: { populate: { images: { populate: { file: true } } } } } },
@@ -185,6 +186,7 @@ const registry = {
   'blocks.bullet-list': BulletList,
   'blocks.details-list': DetailsList,
   'blocks.image-grid': ImageGrid,
+  'blocks.image': ImageBlock,
   'blocks.quote': Quote,
   'blocks.stats-row': StatsRow,
   'blocks.video-embed': VideoEmbed,
@@ -515,6 +517,54 @@ export function Spacer({ size, hideOnMobile }: SpacerBlock) {
 
 ---
 
+### 4.12 Image — `blocks.image`
+
+One image (or video) on its own row.
+
+| Field | Type | Required |
+|---|---|---|
+| `file` | media | ✔ Image or video (check `mime`) |
+| `width` | `'full-width' \| 'narrow'` | ✔, default `full-width` |
+| `alt` | string \| null | Fall back to `file.alternativeText`, then `''` |
+| `caption` | string \| null | |
+
+| `width` | Meaning |
+|---|---|
+| `full-width` | Edge to edge of the page container (the same width as image grids). Use the site's wide container, or `100vw` if your design has full-bleed images |
+| `narrow` | The same width as the text column (`Text`, `Section Heading`), centered |
+
+```tsx
+export function ImageBlock({ file, width, alt, caption }: ImageBlockData) {
+  if (!file) return null;
+  const narrow = width === 'narrow';
+  const src = mediaUrl(file.url)!;
+  return (
+    <figure className={narrow ? 'container-text' : 'container-wide'}>
+      {isVideo(file) ? (
+        <video src={src} autoPlay muted loop playsInline preload="metadata" className="w-full rounded-lg" />
+      ) : (
+        <Image
+          src={src}
+          alt={alt ?? file.alternativeText ?? ''}
+          width={file.width ?? 1600}
+          height={file.height ?? 900}
+          sizes={narrow ? '(max-width: 767px) 100vw, 800px' : '100vw'}
+          className="w-full h-auto rounded-lg"
+        />
+      )}
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+```
+
+- Keep the image's own proportions (`height: auto`); no cropping.
+- `container-text` / `container-wide` stand for your layout's text-column and wide-container classes. Use the same ones as the other sections, so a `narrow` image lines up with the text above it.
+- Unknown or null `width` → `full-width`.
+- On mobile both widths are the full screen width minus the page padding.
+
+---
+
 ## 5. CKEditor HTML (`blocks.text.body`, `challenge`, `solution`, `results`)
 
 ### 5.1 What the editor can produce
@@ -726,8 +776,12 @@ export type SpacerBlock = Base<'blocks.spacer'> & {
   hideOnMobile: boolean | null;
 };
 
+export type ImageBlockData = Base<'blocks.image'> & {
+  file: StrapiMedia | null; width: 'full-width' | 'narrow' | null; alt: string | null; caption: string | null;
+};
+
 export type Block =
-  | SectionHeading | TextBlock | BulletList | DetailsList | ImageGrid
+  | SectionHeading | TextBlock | BulletList | DetailsList | ImageGrid | ImageBlockData
   | Quote | StatsRow | VideoEmbed | CtaBanner | Divider | SpacerBlock;
 ```
 
@@ -738,7 +792,7 @@ export type Block =
 - [ ] `NEXT_PUBLIC_STRAPI_URL`, `STRAPI_URL`, `STRAPI_API_TOKEN` (read-only token) set on the host
 - [ ] `next.config` allows `crm.mevsync.com/uploads/**` for images
 - [ ] `getCaseStudy` populates every section in `on` (section 3)
-- [ ] `BlockRenderer` registry has all 11 sections and skips unknown ones
+- [ ] `BlockRenderer` registry has all 12 sections and skips unknown ones
 - [ ] `RichText` converts `<oembed>`, sanitizes, demotes `<h1>`
 - [ ] `.ck-content` styles added (5.3)
 - [ ] Image grid stacks to one column on mobile; `fill` falls back to its own ratio

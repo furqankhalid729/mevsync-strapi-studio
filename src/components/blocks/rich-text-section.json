@@ -2,7 +2,7 @@
   "collectionName": "components_blocks_rich_text_sections",
   "info": {
     "displayName": "Rich Text Section",
-    "icon": "align-justify"
+    "icon": "feather"
   },
   "options": {},
   "attributes": {

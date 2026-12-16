@@ -2,7 +2,7 @@
   "collectionName": "components_blocks_image_grids",
   "info": {
     "displayName": "Image Grid",
-    "icon": "images",
+    "icon": "slideshow",
     "description": "Columns side by side; each column stacks its own images (e.g. 2 squares | 1 portrait)."
   },
   "options": {},

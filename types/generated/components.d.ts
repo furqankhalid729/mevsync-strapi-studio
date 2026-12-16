@@ -60,7 +60,7 @@ export interface BlocksDivider extends Struct.ComponentSchema {
   collectionName: 'components_blocks_dividers';
   info: {
     displayName: 'Divider';
-    icon: 'minus';
+    icon: 'collapse';
   };
   attributes: {
     style: Schema.Attribute.Enumeration<['line', 'space']> &
@@ -107,11 +107,29 @@ export interface BlocksHero extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksImage extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_images';
+  info: {
+    description: 'One image or video. full-width = edge to edge, narrow = text column width.';
+    displayName: 'Image';
+    icon: 'picture';
+  };
+  attributes: {
+    alt: Schema.Attribute.String;
+    caption: Schema.Attribute.String;
+    file: Schema.Attribute.Media<'images' | 'videos'> &
+      Schema.Attribute.Required;
+    width: Schema.Attribute.Enumeration<['full-width', 'narrow']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'full-width'>;
+  };
+}
+
 export interface BlocksImageGallery extends Struct.ComponentSchema {
   collectionName: 'components_blocks_image_galleries';
   info: {
     displayName: 'Image Gallery';
-    icon: 'images';
+    icon: 'dashboard';
   };
   attributes: {
     heading: Schema.Attribute.String;
@@ -124,7 +142,7 @@ export interface BlocksImageGrid extends Struct.ComponentSchema {
   info: {
     description: 'Columns side by side; each column stacks its own images (e.g. 2 squares | 1 portrait).';
     displayName: 'Image Grid';
-    icon: 'images';
+    icon: 'slideshow';
   };
   attributes: {
     columns: Schema.Attribute.Component<'elements.image-column', true> &
@@ -182,7 +200,7 @@ export interface BlocksRichTextSection extends Struct.ComponentSchema {
   collectionName: 'components_blocks_rich_text_sections';
   info: {
     displayName: 'Rich Text Section';
-    icon: 'align-justify';
+    icon: 'feather';
   };
   attributes: {
     content: Schema.Attribute.Component<'shared.rich-text', false>;
@@ -195,7 +213,7 @@ export interface BlocksSectionHeading extends Struct.ComponentSchema {
   info: {
     description: 'Eyebrow label, heading and short intro, e.g. "/ Details".';
     displayName: 'Section Heading';
-    icon: 'heading';
+    icon: 'hashtag';
   };
   attributes: {
     eyebrow: Schema.Attribute.String;
@@ -250,7 +268,7 @@ export interface BlocksText extends Struct.ComponentSchema {
   info: {
     description: 'Rich text: paragraphs, lists, links, inline images.';
     displayName: 'Text';
-    icon: 'align-justify';
+    icon: 'feather';
   };
   attributes: {
     body: Schema.Attribute.RichText &
@@ -470,7 +488,7 @@ export interface SharedMedia extends Struct.ComponentSchema {
   collectionName: 'components_shared_medias';
   info: {
     displayName: 'Media';
-    icon: 'file-image';
+    icon: 'picture';
   };
   attributes: {
     alt: Schema.Attribute.String;
@@ -483,7 +501,7 @@ export interface SharedMetaSocial extends Struct.ComponentSchema {
   collectionName: 'components_shared_meta_socials';
   info: {
     displayName: 'Meta Social';
-    icon: 'project-diagram';
+    icon: 'connector';
   };
   attributes: {
     description: Schema.Attribute.String &
@@ -508,7 +526,7 @@ export interface SharedRichText extends Struct.ComponentSchema {
   collectionName: 'components_shared_rich_texts';
   info: {
     displayName: 'Rich Text';
-    icon: 'align-justify';
+    icon: 'feather';
   };
   attributes: {
     body: Schema.Attribute.Blocks;
@@ -621,6 +639,7 @@ declare module '@strapi/strapi' {
       'blocks.faq-section': BlocksFaqSection;
       'blocks.feature-grid': BlocksFeatureGrid;
       'blocks.hero': BlocksHero;
+      'blocks.image': BlocksImage;
       'blocks.image-gallery': BlocksImageGallery;
       'blocks.image-grid': BlocksImageGrid;
       'blocks.logo-cloud': BlocksLogoCloud;

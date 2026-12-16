@@ -734,6 +734,7 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
         'blocks.bullet-list',
         'blocks.details-list',
         'blocks.image-grid',
+        'blocks.image',
         'blocks.quote',
         'blocks.stats-row',
         'blocks.video-embed',

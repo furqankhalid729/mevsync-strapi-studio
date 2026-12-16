@@ -2,7 +2,7 @@
   "collectionName": "components_blocks_section_headings",
   "info": {
     "displayName": "Section Heading",
-    "icon": "heading",
+    "icon": "hashtag",
     "description": "Eyebrow label, heading and short intro, e.g. \"/ Details\"."
   },
   "options": {},

@@ -2,7 +2,7 @@
   "collectionName": "components_blocks_texts",
   "info": {
     "displayName": "Text",
-    "icon": "align-justify",
+    "icon": "feather",
     "description": "Rich text: paragraphs, lists, links, inline images."
   },
   "options": {},

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_blocks_images",
+  "info": {
+    "displayName": "Image",
+    "icon": "picture",
+    "description": "One image or video. full-width = edge to edge, narrow = text column width."
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "width": {
+      "type": "enumeration",
+      "enum": [
+        "full-width",
+        "narrow"
+      ],
+      "default": "full-width",
+      "required": true
+    },
+    "alt": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

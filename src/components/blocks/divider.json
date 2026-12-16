@@ -2,7 +2,7 @@
   "collectionName": "components_blocks_dividers",
   "info": {
     "displayName": "Divider",
-    "icon": "minus"
+    "icon": "collapse"
   },
   "options": {},
   "attributes": {
